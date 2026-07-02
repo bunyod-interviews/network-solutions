@@ -1,3 +1,8 @@
+def test_create_without_description(client):
+    resp = client.post("/tickets", json={"title": "Title only"})
+    assert resp.status_code == 201
+    assert resp.json()["description"] is None
+
 def test_pagination_shape(client):
     for i in range(3):
         client.post("/tickets", json={"title": f"Ticket {i}", "priority": "low"})

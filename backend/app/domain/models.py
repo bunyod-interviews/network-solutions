@@ -8,7 +8,7 @@ def _utcnow() -> datetime:
 class Ticket(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     title: str = Field(index=True)
-    description: str | None = None
+    description: str | None = Field(default=None)
     status: TicketStatus = Field(default=TicketStatus.new, index=True)
     priority: TicketPriority = Field(default=TicketPriority.normal, index=True)
     created_at: datetime = Field(default_factory=_utcnow)

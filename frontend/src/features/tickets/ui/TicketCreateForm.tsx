@@ -36,7 +36,10 @@ export function TicketCreateForm({ onCreate, isPending }: Props) {
   };
 
   return (
-    <form onSubmit={submit} className="space-y-4">
+    <form
+      onSubmit={submit}
+      className="space-y-4"
+    >
       <label className="block text-sm">
         <span className="mb-1 block font-medium text-slate-700">Title</span>
         <input
