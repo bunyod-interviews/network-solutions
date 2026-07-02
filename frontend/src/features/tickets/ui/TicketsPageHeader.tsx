@@ -23,8 +23,11 @@ export function TicketsPageHeader({
         </h1>
         <p className="mt-1 text-sm text-slate-500">Internal requests</p>
       </div>
-      <div className="flex flex-wrap items-center gap-3">
-        <Button variant="primary" onClick={onAddTicket}>
+      <div className="flex flex-wrap items-end gap-3">
+        <Button
+          variant="primary"
+          onClick={onAddTicket}
+        >
           Add ticket
         </Button>
         <AdminLogin
