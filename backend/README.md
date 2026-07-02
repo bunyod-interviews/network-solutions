@@ -49,6 +49,21 @@ Dev reloads on change (`--reload`); start binds `0.0.0.0:8000`.
 pytest -q
 ```
 
+## Migrations
+
+Schema is managed by Alembic. Migrations run automatically on app startup via `init_db()`.
+
+```bash
+./scripts/migrate.sh
+```
+
+If upgrading an existing `tickets.db` created before migrations:
+
+```bash
+alembic stamp 001
+alembic upgrade head
+```
+
 ## Project layout
 
 ```text
@@ -59,7 +74,7 @@ app/
   schemas/    request/response DTOs
   services/   business logic + queries
   api/        tickets router
-scripts/      setup, dev, start
+scripts/      setup, dev, start, migrate
 tests/        API and business-rule tests
 ```
 

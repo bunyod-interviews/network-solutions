@@ -12,4 +12,4 @@ class Ticket(SQLModel, table=True):
     status: TicketStatus = Field(default=TicketStatus.new, index=True)
     priority: TicketPriority = Field(default=TicketPriority.normal, index=True)
     created_at: datetime = Field(default_factory=_utcnow)
-    updated_at: datetime | None = None
+    updated_at: datetime | None = Field(default=None)
