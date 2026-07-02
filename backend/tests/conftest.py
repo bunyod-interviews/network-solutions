@@ -16,14 +16,13 @@ from app.domain.models import Ticket  # noqa: E402, F401
 from app.main import app  # noqa: E402
 
 @pytest.fixture
-def client(monkeypatch):
+def client():
     engine = create_engine(
         "sqlite://",
         connect_args={"check_same_thread": False},
         poolclass=StaticPool,
     )
     SQLModel.metadata.create_all(engine)
-    monkeypatch.setattr("app.main.init_db", lambda: None)
 
     def override_get_session():
         with Session(engine) as session:

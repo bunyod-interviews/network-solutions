@@ -51,11 +51,13 @@ pytest -q
 
 ## Migrations
 
-Schema is managed by Alembic. Migrations run automatically on app startup via `init_db()`.
+Schema is managed by Alembic. Run migrations before starting the server:
 
 ```bash
 ./scripts/migrate.sh
 ```
+
+`setup.sh` runs migrations automatically on first install.
 
 If upgrading an existing `tickets.db` created before migrations:
 

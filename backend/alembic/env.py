@@ -28,7 +28,7 @@ def run_migrations_online() -> None:
     section = config.get_section(config.config_ini_section, {})
     section["sqlalchemy.url"] = settings.database_url
     connect_args = (
-        {"check_same_thread": False}
+        {"check_same_thread": False, "timeout": 30}
         if settings.database_url.startswith("sqlite")
         else {}
     )
