@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { TICKET_PRIORITIES } from "../../shared/types";
+import { TICKET_PRIORITIES } from "./types";
 
 export const createTicketSchema = z.object({
   title: z

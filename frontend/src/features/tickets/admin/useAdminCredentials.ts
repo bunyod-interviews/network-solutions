@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { BasicAuthCredentials } from "../../../shared/types";
+import type { BasicAuthCredentials } from "../model/types";
 
 const STORAGE_KEY = "tickets.admin.credentials";
 

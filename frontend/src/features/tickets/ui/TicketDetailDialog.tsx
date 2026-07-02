@@ -1,7 +1,7 @@
-import { toFriendlyApiError } from "../../shared/api";
-import { Badge } from "../../shared/ui/Badge";
-import { Dialog } from "../../shared/ui/Dialog";
-import { useTicketQuery } from "./queries";
+import { toFriendlyApiError } from "../../../shared/api";
+import { Badge } from "./Badge";
+import { Dialog } from "../../../shared/ui/Dialog";
+import { useTicketQuery } from "../api/queries";
 
 type Props = { ticketId: number | null; onClose: () => void };
 const fmt = (value: string | null) =>
@@ -11,11 +11,7 @@ export function TicketDetailDialog({ ticketId, onClose }: Props) {
   const ticket = useTicketQuery(ticketId);
 
   return (
-    <Dialog
-      open={ticketId !== null}
-      onClose={onClose}
-      title="Ticket details"
-    >
+    <Dialog open={ticketId !== null} onClose={onClose} title="Ticket details">
       {ticket.isLoading && <p className="text-slate-600">Loading...</p>}
       {ticket.isError && (
         <p className="text-rose-700">
@@ -42,19 +38,13 @@ export function TicketDetailDialog({ ticketId, onClose }: Props) {
             <div>
               <dt className="text-slate-500">Status</dt>
               <dd className="mt-1">
-                <Badge
-                  kind="status"
-                  value={ticket.data.status}
-                />
+                <Badge kind="status" value={ticket.data.status} />
               </dd>
             </div>
             <div>
               <dt className="text-slate-500">Priority</dt>
               <dd className="mt-1">
-                <Badge
-                  kind="priority"
-                  value={ticket.data.priority}
-                />
+                <Badge kind="priority" value={ticket.data.priority} />
               </dd>
             </div>
           </div>

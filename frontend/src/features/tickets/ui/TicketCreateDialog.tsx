@@ -1,7 +1,7 @@
-import { toFriendlyApiError } from "../../shared/api";
-import { Dialog } from "../../shared/ui/Dialog";
+import { toFriendlyApiError } from "../../../shared/api";
+import { Dialog } from "../../../shared/ui/Dialog";
+import { useCreateTicketMutation } from "../api/queries";
 import { TicketCreateForm } from "./TicketCreateForm";
-import { useCreateTicketMutation } from "./queries";
 
 type Props = {
   open: boolean;

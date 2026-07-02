@@ -1,11 +1,11 @@
-import { toFriendlyApiError } from "../../shared/api";
-import { Alert } from "../../shared/ui/Alert";
-import { Card } from "../../shared/ui/Card";
+import { toFriendlyApiError } from "../../../shared/api";
+import { Alert } from "../../../shared/ui/Alert";
+import { Card } from "../../../shared/ui/Card";
 import type {
   BasicAuthCredentials,
   Ticket,
   TicketStatus,
-} from "../../shared/types";
+} from "../model/types";
 import { TicketPagination } from "./TicketPagination";
 import { DeleteTicketButton, TicketsTable } from "./TicketsTable";
 import type { UiFilters } from "./TicketFilters";

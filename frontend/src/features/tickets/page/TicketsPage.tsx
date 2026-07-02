@@ -1,15 +1,15 @@
 import { useState } from "react";
-import { Alert } from "../../shared/ui/Alert";
-import { Card } from "../../shared/ui/Card";
-import { useAdminCredentials } from "./hooks/useAdminCredentials";
-import { useTicketActions } from "./hooks/useTicketActions";
-import { useTicketFilters } from "./hooks/useTicketFilters";
-import { useTicketsQuery } from "./queries";
-import { TicketCreateDialog } from "./TicketCreateDialog";
-import { TicketDetailDialog } from "./TicketDetailDialog";
-import { TicketFilters } from "./TicketFilters";
-import { TicketListCard } from "./TicketListCard";
-import { TicketsPageHeader } from "./TicketsPageHeader";
+import { Alert } from "../../../shared/ui/Alert";
+import { Card } from "../../../shared/ui/Card";
+import { useAdminCredentials } from "../admin/useAdminCredentials";
+import { useTicketsQuery } from "../api/queries";
+import { useTicketActions } from "../hooks/useTicketActions";
+import { useTicketFilters } from "../hooks/useTicketFilters";
+import { TicketCreateDialog } from "../ui/TicketCreateDialog";
+import { TicketDetailDialog } from "../ui/TicketDetailDialog";
+import { TicketFilters } from "../ui/TicketFilters";
+import { TicketListCard } from "../ui/TicketListCard";
+import { TicketsPageHeader } from "../ui/TicketsPageHeader";
 
 export function TicketsPage() {
   const [isCreateOpen, setIsCreateOpen] = useState(false);

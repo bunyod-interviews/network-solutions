@@ -1,5 +1,5 @@
 import { useState, type SubmitEvent } from "react";
-import { Button } from "../../shared/ui/Button";
+import { Button } from "../../../shared/ui/Button";
 
 export type AdminCredentials = { username: string; password: string };
 type Props = {

@@ -1,5 +1,5 @@
-import { cn } from "../cn";
-import type { TicketPriority, TicketStatus } from "../types";
+import { cn } from "../../../shared/cn";
+import type { TicketPriority, TicketStatus } from "../model/types";
 
 const statusTone: Record<TicketStatus, string> = {
   new: "bg-blue-50 text-blue-700 ring-blue-200",

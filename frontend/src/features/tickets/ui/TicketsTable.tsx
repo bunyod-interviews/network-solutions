@@ -1,13 +1,13 @@
 import { useMemo, type ReactNode } from "react";
 import {
-  type ColumnDef,
   flexRender,
   getCoreRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { Badge } from "../../shared/ui/Badge";
-import { Button } from "../../shared/ui/Button";
-import { TICKET_STATUSES, type Ticket, type TicketStatus } from "../../shared/types";
+import { Button } from "../../../shared/ui/Button";
+import type { Ticket, TicketStatus } from "../model/types";
+import { createTicketColumns } from "./ticketsTableColumns";
+
 type Props = {
   tickets: Ticket[];
   isUpdating: boolean;
@@ -23,59 +23,14 @@ export function TicketsTable({
   onTicketClick,
   renderDeleteAction,
 }: Props) {
-  const columns = useMemo<ColumnDef<Ticket>[]>(
-    () => [
-      {
-        header: "Title",
-        cell: ({ row }) => (
-          <button
-            type="button"
-            onClick={() => onTicketClick(row.original.id)}
-            className="text-left font-medium text-indigo-600 hover:text-indigo-800"
-          >
-            {row.original.title}
-          </button>
-        ),
-      },
-      {
-        header: "Priority",
-        cell: ({ row }) => (
-          <Badge kind="priority" value={row.original.priority} />
-        ),
-      },
-      {
-        header: "Created",
-        cell: ({ row }) => (
-          <span className="text-slate-600">
-            {new Date(row.original.created_at).toLocaleString()}
-          </span>
-        ),
-      },
-      {
-        header: "Status",
-        cell: ({ row }) =>
-          row.original.status === "done" ? (
-            <Badge kind="status" value="done" />
-          ) : (
-            <select
-              value={row.original.status}
-              disabled={isUpdating}
-              onChange={(e) =>
-                onStatusChange(row.original.id, e.target.value as TicketStatus)
-              }
-              className="ui-select w-auto py-1 text-xs"
-            >
-              {TICKET_STATUSES.map((status) => (
-                <option key={status}>{status}</option>
-              ))}
-            </select>
-          ),
-      },
-      {
-        header: "Actions",
-        cell: ({ row }) => renderDeleteAction(row.original),
-      },
-    ],
+  const columns = useMemo(
+    () =>
+      createTicketColumns({
+        isUpdating,
+        onStatusChange,
+        onTicketClick,
+        renderDeleteAction,
+      }),
     [isUpdating, onStatusChange, onTicketClick, renderDeleteAction],
   );
 

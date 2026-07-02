@@ -1,4 +1,4 @@
-import { TicketsPage } from "./features/tickets/TicketsPage";
+import { TicketsPage } from "./features/tickets";
 
 function App() {
   return (

@@ -1,6 +1,6 @@
-import { Button } from "../../shared/ui/Button";
-import type { BasicAuthCredentials } from "../../shared/types";
-import { AdminLogin } from "./AdminLogin";
+import { Button } from "../../../shared/ui/Button";
+import type { BasicAuthCredentials } from "../model/types";
+import { AdminLogin } from "../admin/AdminLogin";
 
 type Props = {
   credentials: BasicAuthCredentials | null;
@@ -24,10 +24,7 @@ export function TicketsPageHeader({
         <p className="mt-1 text-sm text-slate-500">Internal requests</p>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <Button
-          variant="primary"
-          onClick={onAddTicket}
-        >
+        <Button variant="primary" onClick={onAddTicket}>
           Add ticket
         </Button>
         <AdminLogin

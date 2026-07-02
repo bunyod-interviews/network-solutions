@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { toFriendlyApiError } from "../../../shared/api";
-import type { BasicAuthCredentials, TicketStatus } from "../../../shared/types";
+import type { BasicAuthCredentials, TicketStatus } from "../model/types";
 import {
   useDeleteTicketMutation,
   useUpdateTicketStatusMutation,
-} from "../queries";
+} from "../api/queries";
 
 export function useTicketActions(credentials: BasicAuthCredentials | null) {
   const [error, setError] = useState("");
